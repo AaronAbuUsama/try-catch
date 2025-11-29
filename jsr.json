@@ -1,0 +1,12 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@dao/try-catch",
+  "version": "0.1.1",
+  "description": "Type-safe error handling for TypeScript. Replace try-catch blocks with discriminated unions.",
+  "exports": {
+    ".": "./src/mod.ts"
+  },
+  "publish": {
+    "include": ["src/**/*.ts", "no-raw.grit", "README.md", "LICENSE"]
+  }
+}

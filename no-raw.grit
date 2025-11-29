@@ -1,0 +1,6 @@
+language js
+
+// Detect raw try-catch blocks - must use tryCatch/tryCatchSync helpers
+`try { $body } catch($err) { $handler }` as $stmt where {
+  register_diagnostic(span=$stmt, message="Raw try-catch blocks are not allowed. Use `import { tryCatch, tryCatchSync, type Result } from \"@dao/try-catch\"` instead. Signatures: `tryCatch<T, E = Error>(promise: Promise<T>): Promise<Result<T, E>>` and `tryCatchSync<T, E = Error>(fn: () => T): Result<T, E>` where `Result<T, E> = { data: T; error: null } | { data: null; error: E }`", severity="error")
+}
